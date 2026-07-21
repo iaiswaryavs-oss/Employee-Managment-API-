@@ -1,12 +1,16 @@
 from flask import request
 from db import get_db_connection
-import pymysql # or mysql.connector, depending on what your get_db_connection() returns
+import psycopg2
+from psycopg2 import errors
 
 def create_employee():
     connection = None
     try:
         data = request.get_json()
         connection = get_db_connection()
+        
+        # FORCE POSTGRESQL TO AUTOMATICALLY COMMIT THE QUERY INSTANTLY
+        connection.autocommit = True
 
         with connection.cursor() as cursor:
             sql = """
@@ -23,22 +27,15 @@ def create_employee():
                 data["department_id"]
             ))
 
-        connection.commit()
+        # (connection.commit() is no longer strictly required because autocommit handles it)
         return {"message": "Employee created successfully"}, 201
 
-    except Exception as e:
-        # Check if the error object contains the MySQL duplicate entry error code 1062
-        if hasattr(e, 'args') and len(e.args) > 0 and e.args[0] == 1062:
-            return {"error": f"The email '{data.get('email')}' is already registered."}, 400
-        
-        # Alternative check if your driver passes the error as a string message
-        if "Duplicate entry" in str(e):
-            return {"error": f"The email '{data.get('email')}' is already registered."}, 400
+    except psycopg2.errors.UniqueViolation:
+        return {"error": f"The email '{data.get('email')}' is already registered."}, 400
 
-        # Catch-all for other unexpected server/database issues
+    except Exception as e:
         return {"error": str(e)}, 500
 
     finally:
-        # Ensures the database connection closes safely even if an exception occurs
         if connection:
             connection.close()

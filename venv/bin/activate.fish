@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV '/home/aiswarya/Aiswarya Sibin/EMP_api folder/venv'
+set -gx VIRTUAL_ENV '/home/aiswarya/Aiswarya Sibin/API employee management PROJECT/EMP_api folder/venv'
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

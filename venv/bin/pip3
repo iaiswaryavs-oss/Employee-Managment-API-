@@ -1,5 +1,5 @@
 #!/bin/sh
-'''exec' "/home/aiswarya/Aiswarya Sibin/EMP_api folder/venv/bin/python3" "$0" "$@"
+'''exec' "/home/aiswarya/Aiswarya Sibin/API employee management PROJECT/EMP_api folder/venv/bin/python" "$0" "$@"
 ' '''
 # -*- coding: utf-8 -*-
 import re

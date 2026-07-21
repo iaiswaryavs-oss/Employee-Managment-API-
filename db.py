@@ -1,12 +1,16 @@
-import pymysql
+import psycopg2
+from psycopg2.extras import RealDictCursor
 from config import Config
 
 def get_db_connection():
-
-    return pymysql.connect(
+    conn = psycopg2.connect(
         host=Config.DB_HOST,
+        port=Config.DB_PORT,
+        database=Config.DB_NAME,
         user=Config.DB_USER,
         password=Config.DB_PASSWORD,
-        database=Config.DB_NAME,
-        cursorclass=pymysql.cursors.DictCursor
+        cursor_factory=RealDictCursor
     )
+    # FORCE AUTOCOMMIT GLOBALLY AT THE ROOT LEVEL
+    conn.autocommit = True 
+    return conn
